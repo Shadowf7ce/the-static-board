@@ -1,0 +1,123 @@
+/* THE STATIC BOARD */
+
+:root {
+    --background: #0b0e0b;
+    --surface: #111711;
+    --text: #c4d4c3;
+    --muted: #788b78;
+    --accent: #83b98b;
+    --border: #29372b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 7%;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Courier New", monospace;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+}
+
+h1 {
+    font-size: 34px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#system-status {
+    color: var(--accent);
+    margin-top: 22px;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+main {
+    padding-top: 35px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+main p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* DISCUSSION LIST */
+
+main {
+    max-width: 960px;
+    padding-top: 45px;
+}
+
+main h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+main > p {
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.thread-list {
+    border-top: 1px solid var(--border);
+}
+
+.thread {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.thread h3 {
+    font-size: 17px;
+    font-weight: normal;
+    margin: 0 0 12px;
+    color: var(--text);
+}
+
+.thread p:not(.thread-meta) {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin: 0 0 14px;
+}
+
+.thread-meta {
+    font-size: 11px;
+    color: var(--accent);
+    margin: 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
