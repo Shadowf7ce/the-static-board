@@ -3,6 +3,7 @@ Run: python analyze.py --input ../backend/data/discussions.json
 """
 from __future__ import annotations
 import argparse, json
+from urllib.request import urlopen
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -10,11 +11,19 @@ import matplotlib.pyplot as plt
 BASE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--input', default='../backend/data/discussions.json')
+parser.add_argument('--api-url', default=None, help='Optional running API URL, e.g. http://localhost:5000')
 args = parser.parse_args()
-source = (BASE / args.input).resolve()
-if not source.exists():
-    raise SystemExit(f'Input file not found: {source}. Start the API once to create its data file.')
-records = json.loads(source.read_text(encoding='utf-8'))
+if args.api_url:
+    try:
+        with urlopen(args.api_url.rstrip('/') + '/api/analytics/export', timeout=15) as response:
+            records = json.loads(response.read().decode('utf-8'))
+    except Exception as error:
+        raise SystemExit(f'Could not retrieve records from API: {error}')
+else:
+    source = (BASE / args.input).resolve()
+    if not source.exists():
+        raise SystemExit(f'Input file not found: {source}. Use --api-url http://localhost:5000 to analyse MongoDB data.')
+    records = json.loads(source.read_text(encoding='utf-8'))
 df = pd.DataFrame(records)
 if df.empty:
     raise SystemExit('No records available for analysis.')

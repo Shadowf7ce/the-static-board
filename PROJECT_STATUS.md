@@ -1,23 +1,26 @@
-# Project status and honest skills ledger
+# THE STATIC BOARD — project status
 
-## Implemented in this package
-- React 19 + Vite client application.
-- Express 5 REST API.
-- API-backed archive list, record creation, replies, status updates, and analytics summary.
-- Local JSON persistence for simple local demonstration.
-- Search and status filtering in the client.
-- Analytics view showing totals and category/status distributions.
-- Python/pandas analysis script producing CSV, JSON, and a Matplotlib chart.
-- Cold Signal responsive styling and reduced-motion support.
+## Implemented
+- React/Vite archive interface with search, status filtering, record details, submission, replies, and status updates.
+- Express REST API backed by MongoDB Atlas via Mongoose.
+- Repeatable local JSON-to-MongoDB import using upserts that do not overwrite existing database records.
+- Health, discussion CRUD-style routes, analytics summary, and JSON export endpoints.
+- Request body size limit, basic security headers, CORS origin allow-list support, write throttling, and input validation.
+- Python/Pandas descriptive analytics that can read either a local JSON snapshot or the running API's MongoDB-backed export.
+- Unit tests for input validation.
 
-## Not implemented / not verified
-- MongoDB persistence (current API uses a local JSON file).
-- User registration, login, sessions, or role-based authorization.
-- Secure image/file uploads.
-- Production-grade moderation, rate limiting, CSRF/security headers, and input sanitization beyond basic validation.
-- Automated frontend tests, end-to-end tests, or CI.
-- Power BI report.
-- Figma source file, prototype, or actual user research/testing.
-- Production deployment.
+## Verified in this delivery environment
+- `node --test backend/test/*.test.js`: 5 tests passed.
+- Existing frontend production build was previously reported successful by the project owner; re-run `npm.cmd run build` after applying this update.
 
-Do not list the items above as completed skills or features on a resume. They can be added as future milestones after implementation and verification.
+## Must still be completed by the owner / in a real deployment environment
+- Re-run full CRUD and persistence checks against the owner's live Atlas cluster after applying the consolidated update.
+- Authentication and role-based moderation are not implemented. The current board uses pseudonymous aliases, not user accounts.
+- Run the Python analytics script in the owner's Python environment and inspect generated outputs.
+- Conduct accessibility and usability testing; the case study must not claim research that has not occurred.
+- Create an actual Figma prototype and add verified screenshots/flows. Documentation is not a Figma deliverable.
+- Add end-to-end tests and deploy frontend/backend with production environment variables and restricted CORS origins.
+- Rotate the Atlas database password because it was exposed in a shared archive/chat; update the owner's private backend `.env` afterward.
+
+## Important data note
+MongoDB is the source of truth when the backend runs. Keep `backend/.env` private and never commit it. The local JSON files are migration snapshots / backups and are excluded from Git.

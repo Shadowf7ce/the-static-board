@@ -1,46 +1,68 @@
 # THE STATIC BOARD
 
-A fictional, pseudonymous discussion archive with a restrained archival interface, a REST API, and a descriptive analytics layer. Every included record is fictional.
+A fictional, pseudonymous discussion archive with a restrained archival interface, a MongoDB-backed REST API, and a descriptive analytics layer. All bundled records are fictional.
 
-## Current implementation
+## Stack
 
-- React + Vite interface with archive and analytics views
-- Express REST API for listing, creating, replying to, and updating records
-- Persistent local JSON storage for a zero-configuration demo
-- API-derived metrics for record status, category and reply counts
-- Python/pandas analysis pipeline with CSV, JSON and chart outputs
-- Responsive Cold Signal visual system and reduced-motion support
+- Frontend: React, Vite, JavaScript, CSS
+- Backend: Node.js, Express, Mongoose, REST API
+- Database: MongoDB Atlas
+- Analytics: Python, Pandas, NumPy, Matplotlib
+- Tests: Node.js built-in test runner
 
-## Run locally
+## Run locally (Windows PowerShell)
+
+Create `backend/.env` from `backend/.env.example` and set your Atlas connection string. Never commit `.env`.
 
 Terminal 1:
-```bash
+
+```powershell
 cd backend
-npm install
-npm start
+npm.cmd install
+npm.cmd run dev
 ```
 
 Terminal 2:
-```bash
+
+```powershell
 cd frontend
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
 
-Open http://localhost:5173. The API runs at http://localhost:5000.
+Open http://localhost:5173. API: http://localhost:5000. Health check: http://localhost:5000/api/health.
 
-## Analytics
+## API routes
 
-```bash
+- `GET /api/discussions` — list records
+- `GET /api/discussions/:id` — fetch one record
+- `POST /api/discussions` — create a fictional record
+- `POST /api/discussions/:id/replies` — add a reply
+- `PATCH /api/discussions/:id` — update record status
+- `GET /api/analytics/summary` — aggregate dashboard metrics
+- `GET /api/analytics/export` — export records for the Python analysis script
+
+## Tests
+
+```powershell
+cd backend
+npm.cmd test
+```
+
+## Python analytics
+
+```powershell
 cd analytics
-python -m pip install -r requirements.txt
-python analyze.py
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install -r requirements.txt
+py analyze.py --api-url http://localhost:5000
 ```
 
-## Data and privacy
+Outputs are written to `analytics/output/` and are ignored by Git. The analysis is descriptive and based on a small fictional dataset.
 
-This is a portfolio demonstration. The bundled seed records are fictional. The demo API does not include production authentication, file uploads, abuse reporting, or hardened moderation. Do not enter real personal or sensitive information. The JSON store is suitable for local demonstration, not concurrent production use.
+## Safety and limitations
 
-## Planned production extensions
+This is a portfolio prototype, not a production community platform. It has pseudonymous aliases, not authenticated user accounts; there is no role-based moderation or media upload. It includes request validation, a JSON body limit, basic security headers, configurable CORS origins, and a basic in-memory write throttle. For a public deployment, add authentication/authorization, persistent rate limiting, stronger operational monitoring, automated end-to-end tests, and production secrets management. Do not submit real personal information, allegations, or emergency reports.
 
-A managed MongoDB deployment, authenticated user accounts, secure media storage, pagination, automated tests, deployment, and a Figma case study are future milestones and should not be represented as completed until implemented and verified.
+See `PROJECT_STATUS.md` for verified work and remaining deliverables. The UX case study is a project artifact, not evidence of user research or a completed Figma prototype.

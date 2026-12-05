@@ -84,22 +84,18 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #91a9b8;
-  box-shadow: 0 0 7px #91a9b866;
-  animation: signal-pulse 6s ease-in-out infinite;
+  background: #a8c2d1;
+  box-shadow: 0 0 8px #91a9b888;
+  animation: signal-pulse 3.2s ease-in-out infinite;
 }
 
 @keyframes signal-pulse {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 7px #91a9b866;
+    box-shadow: 0 0 8px #91a9b888;
   }
-  45% {
-    opacity: 0.85;
-    box-shadow: 0 0 5px #91a9b844;
-  }
-  55% {
-    opacity: 0.35;
+  50% {
+    opacity: 0.25;
     box-shadow: 0 0 2px #91a9b822;
   }
 }
