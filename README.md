@@ -1,32 +1,46 @@
 # THE STATIC BOARD
 
-A fictional, pseudonymous discussion platform inspired by old internet forums and paranormal archives.
+A fictional, pseudonymous discussion archive with a restrained archival interface, a REST API, and a descriptive analytics layer. Every included record is fictional.
 
-## Overview
+## Current implementation
 
-THE STATIC BOARD is a web development project exploring how users can document, discuss, and investigate fictional unexplained phenomena through structured discussion threads.
+- React + Vite interface with archive and analytics views
+- Express REST API for listing, creating, replying to, and updating records
+- Persistent local JSON storage for a zero-configuration demo
+- API-derived metrics for record status, category and reply counts
+- Python/pandas analysis pipeline with CSV, JSON and chart outputs
+- Responsive Cold Signal visual system and reduced-motion support
 
-## Planned Features
+## Run locally
 
-- Thread creation and replies
-- Pseudonymous user profiles
-- Categorisation and tagging of discussions
-- Search and filtering
-- Thread archiving and status tracking
+Terminal 1:
+```bash
+cd backend
+npm install
+npm start
+```
 
-## Planned Technology
+Terminal 2:
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-- HTML
-- CSS
-- JavaScript
-- React
-- Node.js and Express
-- MongoDB
+Open http://localhost:5173. The API runs at http://localhost:5000.
 
-## Project Status
+## Analytics
 
-Currently in development. Features and technology choices will be implemented incrementally.
+```bash
+cd analytics
+python -m pip install -r requirements.txt
+python analyze.py
+```
 
-## Scope
+## Data and privacy
 
-All submitted phenomena and discussions are fictional and created for this project.
+This is a portfolio demonstration. The bundled seed records are fictional. The demo API does not include production authentication, file uploads, abuse reporting, or hardened moderation. Do not enter real personal or sensitive information. The JSON store is suitable for local demonstration, not concurrent production use.
+
+## Planned production extensions
+
+A managed MongoDB deployment, authenticated user accounts, secure media storage, pagination, automated tests, deployment, and a Figma case study are future milestones and should not be represented as completed until implemented and verified.

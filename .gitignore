@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend/data/*.json
+!backend/data/.gitkeep
+analytics/.venv/
+analytics/__pycache__/
+analytics/output/
+.env
+.DS_Store
