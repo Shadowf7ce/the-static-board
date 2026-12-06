@@ -910,3 +910,136 @@ a:focus-visible {
 .analytics-page .board-heading{margin-bottom:28px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric-card,.analytics-panel{border:1px solid var(--border);background:rgba(27,30,34,.68)}.metric-card{padding:18px;display:grid;gap:12px}.metric-card span,.metric-card small{color:var(--muted);font:9px var(--mono);letter-spacing:1px}.metric-card strong{font:36px var(--mono);font-weight:400;color:var(--text)}.metric-card small{color:var(--faint)}.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.analytics-panel{padding:20px;margin-bottom:14px}.panel-heading{display:flex;justify-content:space-between;gap:12px;margin-bottom:22px;padding-bottom:13px;border-bottom:1px solid var(--border);font:9px var(--mono);letter-spacing:1px;color:var(--muted)}.panel-heading span:last-child{color:var(--faint)}.bar-row{display:grid;grid-template-columns:100px 1fr 25px;gap:12px;align-items:center;margin:17px 0;color:var(--muted);font:11px var(--mono)}.bar-row strong{text-align:right;color:var(--text);font-weight:400}.bar-track{height:5px;background:#30363d;overflow:hidden}.bar-fill{height:100%;background:#91a9b8;min-width:2px;transition:width .4s}.insight-panel p{color:var(--muted);font-size:13px;line-height:1.8;max-width:760px}.data-note,.analytics-footnote,.panel-empty{color:var(--faint);font:9px var(--mono);letter-spacing:.7px}.analytics-footnote{padding:5px 0 25px;line-height:1.7}
 @media(max-width:700px){.summary-strip{grid-template-columns:repeat(2,1fr)}.summary-item:nth-child(2){border-right:0}.summary-item:nth-child(-n+2){border-bottom:1px solid var(--border)}.metric-grid{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.reply-form{grid-template-columns:1fr}.nav-action{padding:10px;font-size:9px}.metric-card{padding:14px}.metric-card strong{font-size:29px}.bar-row{grid-template-columns:85px 1fr 20px}.composer-modal{padding:20px}}
 @media(prefers-reduced-motion:reduce){.site-shell::before,.status-dot{animation:none!important;transition:none!important}}
+
+
+/* ATMOSPHERE POLISH — visual-only; preserves layout and behaviour */
+:root {
+  --signal-glow: rgba(167, 189, 202, 0.16);
+  --signal-line: rgba(167, 189, 202, 0.42);
+}
+
+.site-shell {
+  text-rendering: optimizeLegibility;
+}
+
+.wordmark,
+.board-heading h1,
+.detail-heading h1,
+.replies-heading h2,
+.modal-heading h2 {
+  text-shadow: 0 0 22px rgba(167, 189, 202, 0.075);
+}
+
+.eyebrow,
+.connection-status,
+.header-description span,
+.thread-id,
+.thread-meta,
+.thread-status,
+.sort-label,
+.notice-label,
+.notice-reference,
+.post-label,
+.reply-meta,
+.panel-heading,
+.data-note,
+.analytics-footnote {
+  letter-spacing: 1.15px;
+}
+
+/* Controls feel like old terminal hardware, not generic app buttons. */
+.nav-link,
+.nav-action,
+.summary-item,
+.thread-button,
+.back-button,
+.status-controls button,
+.primary-button,
+.secondary-button,
+.text-button,
+.modal-close {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    text-shadow 260ms ease,
+    transform 220ms ease;
+}
+
+.nav-action,
+.primary-button,
+.secondary-button,
+.status-controls button {
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.012);
+}
+
+.nav-action:hover,
+.primary-button:hover {
+  border-color: #c1d2dc;
+  color: #dce8ee;
+  background: rgba(145, 169, 184, 0.16);
+  box-shadow: 0 0 0 1px rgba(167,189,202,0.08), 0 0 18px var(--signal-glow), inset 0 0 14px rgba(167,189,202,0.035);
+  text-shadow: 0 0 9px rgba(190, 215, 228, 0.22);
+  transform: translateY(-1px);
+}
+
+.nav-link:hover,
+.back-button:hover,
+.text-button:hover {
+  color: #d7e5ec;
+  text-shadow: 0 0 10px rgba(167,189,202,0.24);
+}
+
+.summary-item:hover,
+.status-controls button:hover {
+  color: #d7e5ec;
+  border-color: var(--signal-line);
+  background: rgba(145,169,184,0.075);
+  box-shadow: inset 0 0 16px rgba(145,169,184,0.035);
+}
+
+.thread-button:focus-visible,
+.nav-link:focus-visible,
+.nav-action:focus-visible,
+.summary-item:focus-visible,
+.status-controls button:focus-visible,
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 1px solid #b9ceda;
+  outline-offset: 4px;
+  box-shadow: 0 0 14px rgba(167,189,202,0.12);
+}
+
+.thread-button:hover .thread-title {
+  text-shadow: 0 0 12px rgba(167,189,202,0.14);
+}
+
+.thread-button:hover .thread-arrow {
+  text-shadow: 0 0 10px rgba(167,189,202,0.28);
+  transform: translate(2px,-2px);
+}
+
+.search-box:focus-within {
+  color: #c7d9e2;
+  text-shadow: 0 0 9px rgba(167,189,202,0.16);
+}
+
+.search-box:focus-within input::placeholder {
+  color: #aabdc7;
+}
+
+.status-dot {
+  animation: signal-pulse 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link, .nav-action, .summary-item, .thread-button, .back-button,
+  .status-controls button, .primary-button, .secondary-button, .text-button,
+  .modal-close {
+    transition: none !important;
+    transform: none !important;
+  }
+}
